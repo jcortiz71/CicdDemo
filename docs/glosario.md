@@ -21,3 +21,10 @@
 | **Secret** | Valor confidencial guardado en GitHub (p. ej. el Deploy Hook) que el workflow usa sin mostrarlo. |
 | **Deploy Hook** | URL secreta de Render que, al llamarla, lanza un despliegue. |
 | **YAML (.yml)** | Formato de texto con sangría usado para los workflows. |
+| **PaaS** | *Platform as a Service*: la plataforma gestiona servidores y red; tú solo das el código (Render, App Service). |
+| **OAuth** | Forma de autorizar a una aplicación a usar tu cuenta sin darle la contraseña (p. ej. "iniciar sesión con GitHub"). |
+| **GitHub App** | Aplicación instalada en GitHub con permisos sobre repos (no la usamos). |
+| **Trigger** | Lo que dispara una ejecución o despliegue (push, Deploy Hook, botón manual…). |
+| **Skipped** | Job que no se ejecutó porque no se cumplió su condición (p. ej. `deploy` cuando fallan los tests). |
+| **LTS** | *Long Term Support*: versión con soporte largo (.NET 10). |
+| **Endpoint** | Dirección de la API que responde algo, p. ej. `/weatherforecast` o `/version`. |
