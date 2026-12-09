@@ -51,6 +51,34 @@ Pendiente: cambiarlas a `@v5`.
 | 1 | `8558a03` API inicial | ❌ | Faltaba el secreto `RENDER_DEPLOY_HOOK` (esperado) |
 | 2 | `866a6ad` Añadir documentación | ❌ | Igual: aún sin secreto |
 | 3 | `ca6242d` Prueba CI/CD completa | ✅ | CI + CD completos (53 s) |
+| 4 | `0184229` Test roto a propósito | ❌ | Falla el paso **Tests**; `deploy` **skipped** → no se despliega |
+
+## Prueba: el CI bloquea el código roto ✅
+
+1. En `tests\MiApi.Tests\UnitTest1.cs` se añadió `Assert.True(false);` (falla siempre).
+2. En `Program.cs` se cambió `"Helado"` por `"NoDeberiaVerse"`.
+3. `dotnet test` en local → `con errores: 1`.
+4. `git push` → ejecución #4.
+
+| Dónde | Resultado |
+|---|---|
+| GitHub Actions #4 | ❌ `build-and-test` falla en *Tests* · ⊘ `deploy` skipped |
+| Render → Deploys | Sin despliegue nuevo |
+| API pública | Sigue mostrando "Helado"; **nunca** aparece "NoDeberiaVerse" |
+
+**Conclusión:** el código que no pasa los tests nunca llega a producción. Ese es el valor del CI/CD.
+
+Para ver el error: Actions → ejecución → `build-and-test` → paso **Tests** (muestra `Assert.True() Failure`).
+
+## Cuándo se lanza el workflow
+
+| Cómo | Cuándo | Qué ejecuta |
+|---|---|---|
+| `git push` a `main` | Automático | CI + deploy (si los tests pasan) |
+| Pull request a `main` | Automático | Solo CI |
+| Botón **Run workflow** | Manual | CI + deploy, sin subir nada |
+
+Un push a otra rama **no** lanza el workflow (solo escucha `main`).
 
 ## Dónde verlo
 
