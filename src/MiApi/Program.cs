@@ -33,7 +33,7 @@ app.MapGet("/weatherforecast", () =>
 })
 .WithName("GetWeatherForecast");
 
-app.MapGet("/version", () => "v1");
+app.MapGet("/version", () => "v2");
 
 app.Run();
 

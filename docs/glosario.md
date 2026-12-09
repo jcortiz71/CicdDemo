@@ -28,3 +28,12 @@
 | **Skipped** | Job que no se ejecutó porque no se cumplió su condición (p. ej. `deploy` cuando fallan los tests). |
 | **LTS** | *Long Term Support*: versión con soporte largo (.NET 10). |
 | **Endpoint** | Dirección de la API que responde algo, p. ej. `/weatherforecast` o `/version`. |
+| **Job** | Grupo de pasos de un workflow que se ejecuta en una máquina limpia (p. ej. `build-and-test`, `deploy`). |
+| **Step** | Cada paso dentro de un job (un comando o una acción). |
+| **Stage** | En Azure DevOps, fase que agrupa jobs (p. ej. *Build*, *Deploy*). |
+| **Artefacto** | Resultado empaquetado de una fase (p. ej. `app.zip`) que pasa a la siguiente. |
+| **Environment** | En Azure DevOps, destino de despliegue (p. ej. `produccion`) donde se pueden poner aprobaciones. |
+| **Service Connection** | Credencial guardada en Azure DevOps para que el pipeline pueda desplegar en Azure. |
+| **ACR** | *Azure Container Registry*: almacén de imágenes Docker en Azure. |
+| **App Service / Container Apps** | Servicios de Azure para ejecutar apps web (sin o con Docker). |
+| **Self-hosted runner / agente** | Máquina propia (PC o servidor) que ejecuta los jobs en lugar de las de GitHub o Microsoft. |

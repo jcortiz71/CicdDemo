@@ -11,6 +11,18 @@ Automatizar compilar, probar (CI) y publicar (CD) cada vez que se sube código. 
 Un archivo `.yml` en `.github\workflows\` con los pasos que GitHub ejecuta solo. Es como un job del
 SQL Server Agent, pero se dispara con un `git push`. En Azure DevOps se llama *pipeline*.
 
+**¿Qué es un job?**
+Un bloque de pasos (*steps*) que se ejecuta en una máquina limpia. Nuestro workflow tiene dos:
+`build-and-test` (CI) y `deploy` (CD), y el segundo solo arranca si el primero sale bien.
+Ver esquema en [04-github-actions.md](04-github-actions.md).
+
+**¿Dónde se ejecuta un job?**
+En una máquina virtual de GitHub (*runner*, `ubuntu-latest`) creada solo para ese job y destruida al acabar.
+Gratis en repos públicos. Ver [04-github-actions.md](04-github-actions.md).
+
+**¿Cómo sería todo esto en Azure?**
+Azure Repos + Azure Pipelines + App Service (o Container Apps con Docker). Diagramas en [07-azure.md](07-azure.md).
+
 **¿Para qué hace falta Docker?**
 Porque Render no ejecuta .NET directamente; necesita un contenedor con el runtime dentro.
 Además funciona igual en todas partes. En Azure App Service sería opcional. Ver [02-docker.md](02-docker.md).

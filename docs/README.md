@@ -17,7 +17,8 @@ Tu PC  ──git push──►  GitHub  ──GitHub Actions──►  Build + T
 | 3 | [Git y GitHub](03-git-y-github.md) | ✅ Hecho |
 | 4 | [Workflow de GitHub Actions (CI)](04-github-actions.md) | ✅ Hecho |
 | 5 | [Despliegue en Render (CD)](05-render.md) | ✅ Hecho |
-| 6 | [Comprobar que el CI protege producción](06-prueba-test-roto.md) | 🔄 En curso |
+| 6 | [Comprobar que el CI protege producción](06-prueba-test-roto.md) | ✅ Hecho |
+| 7 | [Cómo sería en Azure (con diagramas)](07-azure.md) | 📖 Teoría |
 | – | [Preguntas frecuentes](preguntas-frecuentes.md) | – |
 | – | [Glosario](glosario.md) | – |
 
@@ -51,7 +52,7 @@ Acceso: botón **GitHub** en la pantalla de inicio de sesión de Render.
 |---|---|
 | Raíz del servicio | https://cicddemo-yfy2.onrender.com |
 | Previsión del tiempo (datos aleatorios) | https://cicddemo-yfy2.onrender.com/weatherforecast |
-| Versión desplegada | https://cicddemo-yfy2.onrender.com/version *(disponible tras el paso 6)* |
+| Versión desplegada | https://cicddemo-yfy2.onrender.com/version (ahora `v1`) |
 
 > La raíz `/` devuelve 404: es normal, la API solo responde en sus endpoints.
 > Si el servicio estaba dormido, la primera petición tarda ~50 s.

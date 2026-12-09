@@ -68,4 +68,14 @@ Para comprobar despliegues sin depender del azar se añade un endpoint con valor
 
 A partir de aquí: cambiar `"v1"` por `"v2"`, `"v3"`… en cada prueba y ver el cambio en `/version`.
 
-**Estado:** ⏳ pendiente de confirmar el resultado del arreglo.
+## Resultado del arreglo ✅
+
+| Ejecución | Commit | GitHub Actions | Render (Trigger: Deploy Hook) |
+|---|---|---|---|
+| #5 "Arreglar test y añadir /version" | `d374de6` | ✅ 54 s | ✅ desplegado |
+| #6 "Arreglar test, añadir /version y documentación" | `ed04e84` | ✅ | ✅ desplegado en 29 s → **Live** |
+
+- https://cicddemo-yfy2.onrender.com/version → responde **`v1`** (HTTP 200).
+- `/weatherforecast` vuelve a funcionar y **no** aparece "NoDeberiaVerse".
+
+**Estado:** ✅ Hecho

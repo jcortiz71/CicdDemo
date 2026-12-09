@@ -15,6 +15,50 @@ Es como un job del SQL Server Agent, pero se dispara con un `git push`.
 | Step | Cada paso de un job |
 | Runner | La máquina de GitHub que lo ejecuta (`ubuntu-latest`) |
 
+### Workflow, job y step explicados
+
+```
+Workflow  (ci-cd.yml)                    ← el proceso completo
+├── Job: build-and-test                  ← un bloque de trabajo, en su propia máquina
+│     ├── Step: Descargar el código      ← cada paso, en orden
+│     ├── Step: Instalar .NET
+│     ├── Step: Restore / Build / Tests
+│     └── Step: Construir imagen Docker
+└── Job: deploy  (needs: build-and-test) ← solo empieza si el anterior sale bien
+      └── Step: Lanzar despliegue en Render
+```
+
+- Un **job** es un grupo de pasos que se ejecuta **en una máquina limpia**, de principio a fin.
+- Los jobs pueden ir en paralelo o en cadena; `needs:` crea la cadena.
+- Si un **step** falla, su job falla y los jobs que dependen de él se marcan como **skipped**.
+- Paralelo SQL Server: workflow = *job* del SQL Agent; job de GitHub ≈ grupo de pasos; step = *paso* del job.
+- En Azure DevOps: **Pipeline → Stages → Jobs → Steps** (añade el nivel *stage* por encima).
+
+## ¿Dónde se ejecuta un job? (runners)
+
+En una **máquina virtual de GitHub** (*runner*) que se crea para ese job y se destruye al acabar.
+Lo indica `runs-on: ubuntu-latest`.
+
+```
+git push
+   ↓
+GitHub crea una VM nueva (Ubuntu)  ──►  job build-and-test  ──►  VM destruida
+GitHub crea OTRA VM nueva          ──►  job deploy          ──►  VM destruida
+```
+
+- Cada job empieza **desde cero** → por eso los primeros pasos son *checkout* e *instalar .NET*.
+- No se guarda nada entre ejecuciones ni entre jobs.
+- `ubuntu-latest` en repos públicos: 4 CPU, 16 GB RAM, 14 GB SSD. **Gratis e ilimitado en repos públicos**
+  (en privados, el plan Free incluye 2.000 min/mes).
+- Ver qué máquina tocó: Actions → ejecución → job → paso **Set up job**.
+
+| Tipo de runner | Dónde corre | Coste |
+|---|---|---|
+| GitHub-hosted (el nuestro) | VM de GitHub en la nube | Gratis en repos públicos |
+| Self-hosted | Una máquina propia con el agente de GitHub instalado | Gratis (pones tú la máquina) |
+
+En Azure DevOps se llama **agente** (*Microsoft-hosted* o *self-hosted*).
+
 ## Archivo
 
 `C:\CicdDemo\.github\workflows\ci-cd.yml`
@@ -52,6 +96,8 @@ Pendiente: cambiarlas a `@v5`.
 | 2 | `866a6ad` Añadir documentación | ❌ | Igual: aún sin secreto |
 | 3 | `ca6242d` Prueba CI/CD completa | ✅ | CI + CD completos (53 s) |
 | 4 | `0184229` Test roto a propósito | ❌ | Falla el paso **Tests**; `deploy` **skipped** → no se despliega |
+| 5 | `d374de6` Arreglar test y añadir /version | ✅ | Vuelve a desplegar (54 s) |
+| 6 | `ed04e84` Arreglar test, añadir /version y documentación | ✅ | Desplegado; `/version` = `v1` |
 
 ## Prueba: el CI bloquea el código roto ✅
 
