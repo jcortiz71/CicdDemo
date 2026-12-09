@@ -44,6 +44,14 @@ run: docker build -f src/MiApi/Dockerfile -t miapi:${{ github.sha }} .
 Aviso (no error): `actions/checkout@v4` y `actions/setup-dotnet@v4` usan Node.js 20, que GitHub retira.
 Pendiente: cambiarlas a `@v5`.
 
+## Historial de ejecuciones
+
+| # | Commit | Resultado | Nota |
+|---|---|---|---|
+| 1 | `8558a03` API inicial | ❌ | Faltaba el secreto `RENDER_DEPLOY_HOOK` (esperado) |
+| 2 | `866a6ad` Añadir documentación | ❌ | Igual: aún sin secreto |
+| 3 | `ca6242d` Prueba CI/CD completa | ✅ | CI + CD completos (53 s) |
+
 ## Dónde verlo
 
 https://github.com/jcortiz71/CicdDemo/actions → clic en la ejecución → ver cada job y sus logs.

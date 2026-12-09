@@ -1,6 +1,6 @@
 # Paso 5 – Despliegue en Render (CD)
 
-**Estado:** 🔄 En curso – servicio creado y funcionando; falta conectar GitHub Actions (Deploy Hook)
+**Estado:** ✅ Hecho – CI/CD completo funcionando
 
 **Objetivo:** publicar la API en internet automáticamente cuando el CI sale bien.
 
@@ -106,10 +106,34 @@ GitHub → foto → *Settings → Applications*:
 
 > Plan Free: tras 15 min sin uso el servicio se duerme; la primera petición tarda ~50 s.
 
-## Pendiente: conectar GitHub Actions con Render
+## Conectar GitHub Actions con Render (Deploy Hook)
 
-1. Render → servicio `cicddemo` → **Settings → Deploy Hook** → copiar la URL (es **secreta**).
-2. GitHub → repo → **Settings → Secrets and variables → Actions → New repository secret**
+1. Render → servicio `cicddemo` → **Settings → Deploy Hook** → copiar la URL (icono de copiar u ojo).
+   ⚠️ No pulsar *Regenerate hook*: crea una URL nueva e invalida la anterior.
+2. GitHub → repo → **Settings → Secrets and variables → Actions** → *New repository secret*
    - Name: `RENDER_DEPLOY_HOOK`
    - Secret: la URL copiada
-3. Hacer un cambio, `git push`, y ver en *Actions* `build-and-test` ✅ y `deploy` ✅.
+   > Si no se ve *Settings* en GitHub, está dentro de **More ▾** (ventana estrecha), o ir directo a
+   > `https://github.com/jcortiz71/CicdDemo/settings/secrets/actions`
+
+## Prueba del ciclo completo ✅
+
+Cambio en `src\MiApi\Program.cs`: `"Freezing"` → `"Helado"`.
+
+```powershell
+git add .
+git commit -m "Prueba CI/CD completa"
+git push
+```
+
+| Dónde | Resultado |
+|---|---|
+| GitHub Actions, ejecución #3 (commit `ca6242d`) | ✅ Success en 53 s: `build-and-test` 44 s, `deploy` 3 s |
+| Render → Deploys | ✅ "Prueba CI/CD completa", **Trigger: Deploy Hook**, 28 s |
+| https://cicddemo-yfy2.onrender.com/weatherforecast | ✅ Aparece "Helado" y ya no "Freezing" |
+
+```
+git push → GitHub Actions (build + tests) ✅ → Deploy Hook → Render despliega → API actualizada
+```
+
+Tiempo total desde el `git push` hasta ver el cambio en internet: unos 2 minutos.
