@@ -15,7 +15,7 @@ Tu PC  ──git push──►  GitHub  ──GitHub Actions──►  Build + T
 | 2 | [Añadir Docker](02-docker.md) | ✅ Hecho |
 | 3 | [Git y GitHub](03-git-y-github.md) | ✅ Hecho |
 | 4 | [Workflow de GitHub Actions (CI)](04-github-actions.md) | ✅ Hecho |
-| 5 | [Despliegue en Render (CD)](05-render.md) | ⏳ Pendiente |
+| 5 | [Despliegue en Render (CD)](05-render.md) | 🔄 En curso |
 | – | [Glosario](glosario.md) | – |
 
 ## Datos del proyecto
@@ -25,6 +25,7 @@ Tu PC  ──git push──►  GitHub  ──GitHub Actions──►  Build + T
 | Carpeta local | `C:\CicdDemo` |
 | Repositorio | https://github.com/jcortiz71/CicdDemo |
 | Ejecuciones del CI | https://github.com/jcortiz71/CicdDemo/actions |
+| API publicada | https://cicddemo-yfy2.onrender.com/weatherforecast |
 | .NET | 10.0.402 |
 | Git | 2.55.0 |
 
