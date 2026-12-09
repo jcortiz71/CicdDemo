@@ -1,0 +1,50 @@
+# CI/CD: API .NET -> GitHub Actions (CI) -> Render (CD)
+# Ruta en el repo: .github/workflows/ci-cd.yml
+
+name: CI/CD API .NET
+
+on:
+  push:
+    branches: [ main ]        # push a main: CI + despliegue
+  pull_request:
+    branches: [ main ]        # pull request: solo CI
+  workflow_dispatch:          # botón para lanzarlo a mano
+
+jobs:
+  # -------------------------------------------------------------
+  # CI: compilar, testear y comprobar que la imagen Docker se construye
+  # -------------------------------------------------------------
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --configuration Release --no-restore
+
+      - name: Tests
+        run: dotnet test --configuration Release --no-build --verbosity normal
+
+      - name: Construir imagen Docker (verificación)
+        run: docker build -f src/MiApi/Dockerfile -t miapi:${{ github.sha }} .
+
+  # -------------------------------------------------------------
+  # CD: avisar a Render para que despliegue (solo si el CI pasa y es main)
+  # -------------------------------------------------------------
+  deploy:
+    needs: build-and-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: produccion
+    steps:
+      - name: Lanzar despliegue en Render
+        run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"
